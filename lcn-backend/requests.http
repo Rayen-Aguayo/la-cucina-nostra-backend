@@ -1,0 +1,36 @@
+### Pruebas rápidas (extensión "REST Client" de VS Code o el panel HTTP de IntelliJ)
+
+@base = http://localhost:8080/api
+
+### 1. Login como admin
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@lacucinanostra.cl", "password": "Admin123" }
+
+###
+@token = {{login.response.body.accessToken}}
+
+### 2. Productos (público)
+GET {{base}}/products
+
+### 3. Crear producto (ADMIN)
+POST {{base}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombre": "Tiramisú", "categoria": "Cena", "ingredientes": "Mascarpone, café y cacao",
+  "precio": 6500, "stock": 15, "alergenos": ["Lácteos","Gluten"], "etiquetas": [] }
+
+### 4. Comprar (requiere sesión)
+POST {{base}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "cliente": { "nombre": "Ana", "apellidos": "Pérez", "email": "ana@correo.cl" },
+  "direccion": { "calle": "Av. Providencia 123", "region": "Región Metropolitana", "comuna": "Providencia" },
+  "items": [ { "productoId": 1, "cantidad": 2 } ] }
+
+### 5. Sin token => 401
+GET {{base}}/orders
