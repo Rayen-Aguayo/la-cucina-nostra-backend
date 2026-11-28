@@ -1,0 +1,59 @@
+### Pruebas rápidas (extensión "REST Client" de VS Code o panel HTTP de IntelliJ)
+### El token se pide al backend PRINCIPAL (8080); este servicio (8081) solo lo valida.
+
+@auth = http://localhost:8080/api
+@base = http://localhost:8081/api
+
+### 1. Login como admin (backend principal)
+# @name login
+POST {{auth}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@lacucinanostra.cl", "password": "Admin123" }
+
+###
+@token = {{login.response.body.accessToken}}
+
+### 2. Catálogo (público) y filtros
+GET {{base}}/products
+###
+GET {{base}}/products?categoria=Desayuno&disponibles=true
+###
+GET {{base}}/products?q=queso
+###
+GET {{base}}/products/categories
+
+### 3. Crear producto (ADMIN)
+POST {{base}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombre": "Tiramisú", "categoria": "Cena", "ingredientes": "Mascarpone, café y cacao",
+  "precio": 6500, "stock": 15, "alergenos": ["Lácteos","Gluten"], "etiquetas": [] }
+
+### 4. Fijar stock (ADMIN)
+PATCH {{base}}/products/1/stock
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "stock": 30 }
+
+### 5. Reservar stock (cualquier usuario con sesión) -> devuelve precio vigente
+POST {{base}}/products/stock/reservar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "items": [ { "productoId": 1, "cantidad": 2 }, { "productoId": 2, "cantidad": 1 } ] }
+
+### 6. Liberar stock (pago rechazado / orden cancelada)
+POST {{base}}/products/stock/liberar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "items": [ { "productoId": 1, "cantidad": 2 } ] }
+
+### 7. Sin token => 401
+POST {{base}}/products
+Content-Type: application/json
+
+{ "nombre": "X" }
