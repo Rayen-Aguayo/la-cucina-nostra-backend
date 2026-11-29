@@ -47,6 +47,12 @@ public class OrdenController {
         return service.obtener(id, auth);
     }
 
+    @PostMapping("/{id}/reintentar-pago")
+    @Operation(summary = "Reintenta el pago de una orden RECHAZADA propia (vuelve a validar el stock)")
+    public OrdenResponse reintentarPago(@PathVariable Long id, Authentication auth) {
+        return service.reintentarPago(id, auth);
+    }
+
     @PatchMapping("/{id}/estado")
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Cambia el estado de una orden (ADMIN)")

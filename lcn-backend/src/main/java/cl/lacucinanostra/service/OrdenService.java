@@ -16,6 +16,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -124,6 +125,42 @@ public class OrdenService {
         boolean dueno = o.getUsuario() != null && o.getUsuario().getEmail().equalsIgnoreCase(auth.getName());
         if (!admin && !dueno) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No tienes permiso para ver esta orden.");
+        }
+        return OrdenResponse.de(o);
+    }
+
+    /**
+     * El dueño de una orden RECHAZADA vuelve a intentar el cobro.
+     * Se comprueba el stock de nuevo (pudo agotarse); el precio queda el de la orden original.
+     */
+    @Transactional
+    public OrdenResponse reintentarPago(Long id, Authentication auth) {
+        Orden o = buscar(id);
+        boolean dueno = o.getUsuario() != null && o.getUsuario().getEmail().equalsIgnoreCase(auth.getName());
+        if (!dueno) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No tienes permiso para pagar esta orden.");
+        }
+        if (o.getEstado() != EstadoOrden.RECHAZADA) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Solo se puede reintentar el pago de una orden rechazada.");
+        }
+
+        // Bloqueo en orden de id de producto (evita bloqueos cruzados entre compras simultáneas).
+        List<Linea> lineas = new ArrayList<>();
+        List<OrdenItem> items = o.getItems().stream().sorted(Comparator.comparing(OrdenItem::getProductoId)).toList();
+        for (OrdenItem i : items) {
+            Producto p = productos.findByIdForUpdate(i.getProductoId())
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,
+                            "El producto " + i.getNombre() + " ya no está disponible."));
+            if (i.getCantidad() > p.getStock()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "Stock insuficiente de " + p.getNombre() + ": pediste " + i.getCantidad() + ", quedan " + p.getStock() + ".");
+            }
+            lineas.add(new Linea(p, i.getCantidad()));
+        }
+
+        if (simularPago()) {
+            o.setEstado(EstadoOrden.PAGADA);
+            lineas.forEach(l -> l.producto().setStock(l.producto().getStock() - l.cantidad()));
         }
         return OrdenResponse.de(o);
     }
