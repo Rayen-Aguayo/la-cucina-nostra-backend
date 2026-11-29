@@ -1,0 +1,17 @@
+# Copiar a /etc/systemd/system/lcn-api.service
+# Para los otros servicios: copia este archivo con otro nombre y cambia Description, EnvironmentFile y el .jar
+[Unit]
+Description=La Cucina Nostra - API principal
+After=network.target
+
+[Service]
+User=lcn
+EnvironmentFile=/etc/lcn/lcn-api.env
+# -Xmx limita la memoria de Java para que quepan varios servicios en la misma instancia
+ExecStart=/usr/bin/java -Xmx384m -jar /opt/lcn/la-cucina-nostra-api-1.0.0.jar
+Restart=always
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
