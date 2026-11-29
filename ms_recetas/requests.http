@@ -1,0 +1,44 @@
+### Pruebas rápidas (extensión "REST Client" de VS Code o panel HTTP de IntelliJ)
+### El token se pide al backend PRINCIPAL (8080); este servicio (8082) solo lo valida.
+
+@auth = http://localhost:8080/api
+@base = http://localhost:8082/api/v1
+
+### 1. Login como admin
+# @name login
+POST {{auth}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@lacucinanostra.cl", "password": "Admin123" }
+
+###
+@token = {{login.response.body.accessToken}}
+
+### 2. Listar recetas (cualquier usuario con sesión)
+GET {{base}}/recetas
+Authorization: Bearer {{token}}
+
+### 3. Obtener una receta
+GET {{base}}/recetas/1
+Authorization: Bearer {{token}}
+
+### 4. Crear (ADMIN)
+POST {{base}}/recetas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombreReceta": "Gnocchi", "ingredientes": "Papa, harina, huevo", "calorias": 380, "instrucciones": "Cocer, amasar y hervir." }
+
+### 5. Actualizar (ADMIN)
+PUT {{base}}/recetas/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombreReceta": "Pasta al pomodoro", "ingredientes": "Espagueti, tomate, ajo", "calorias": 500, "instrucciones": "Hervir y mezclar." }
+
+### 6. Eliminar (ADMIN)
+DELETE {{base}}/recetas/1
+Authorization: Bearer {{token}}
+
+### 7. Sin token => 401
+GET {{base}}/recetas

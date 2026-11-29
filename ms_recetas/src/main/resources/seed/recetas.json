@@ -1,0 +1,10 @@
+[
+  { "nombreReceta": "Pasta al pomodoro", "ingredientes": "Espagueti, tomate maduro, ajo, albahaca, aceite de oliva, sal", "calorias": 520,
+    "instrucciones": "Hierve la pasta al dente. Sofríe el ajo en aceite, agrega el tomate picado y cocina 15 minutos. Mezcla con la pasta y termina con albahaca fresca." },
+  { "nombreReceta": "Bruschetta clásica", "ingredientes": "Pan ciabatta, tomate, ajo, albahaca, aceite de oliva, sal", "calorias": 240,
+    "instrucciones": "Tuesta el pan, frótalo con ajo y cúbrelo con tomate picado aliñado con albahaca, aceite y sal." },
+  { "nombreReceta": "Tiramisú", "ingredientes": "Mascarpone, huevos, azúcar, café fuerte, bizcochos de soletilla, cacao", "calorias": 450,
+    "instrucciones": "Bate yemas con azúcar y mezcla con mascarpone. Moja los bizcochos en café, arma capas con la crema y refrigera 6 horas. Espolvorea cacao al servir." },
+  { "nombreReceta": "Focaccia de romero", "ingredientes": "Harina, levadura, agua, aceite de oliva, romero, sal gruesa", "calorias": 310,
+    "instrucciones": "Amasa y deja reposar 1 hora. Estira en una bandeja, haz hoyuelos con los dedos, agrega aceite, romero y sal gruesa. Hornea a 220 °C por 20 minutos." }
+]
