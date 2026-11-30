@@ -1,0 +1,15 @@
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\config\DataSeeder.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\config\OpenApiConfig.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\config\SecurityConfig.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\controller\ProductoController.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\dto\ProductoRequest.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\dto\ProductoResponse.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\dto\StockDtos.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\exception\ApiError.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\exception\GlobalExceptionHandler.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\model\Producto.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\ProductosServiceApplication.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\repository\ProductoRepository.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\security\JwtAuthFilter.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\security\JwtVerifier.java
+C:\Users\Rayen\Desktop\la-cucina-nostra-backend\lcn-productos-service\src\main\java\cl\lacucinanostra\productos\service\ProductoService.java
