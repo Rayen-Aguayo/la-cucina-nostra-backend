@@ -1,0 +1,159 @@
+package com.example.ms_recetas.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.ms_recetas.dto.ApiResponse;
+import com.example.ms_recetas.dto.RecetasDTO;
+import com.example.ms_recetas.model.Recetas;
+import com.example.ms_recetas.service.RecetasService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Recetas", description = "Operaciones relacionadas con Recetas")
+@RestController
+@RequestMapping("/api/v1/recetas")
+@RequiredArgsConstructor
+public class RecetasController {
+    private final RecetasService recetasService;
+
+    @Operation(
+        summary = "Crear Recetas",
+        description = "Registrar una nueva Receta en el sistema. Requiere rol USER o ADMIN."
+    )
+    @ApiResponses(value = {
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "Receta creada exitosamente"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Datos de entrada inválidos"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "No autenticado o token inválido"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Acceso denegado (Se requiere rol ADMIN)")
+    })
+    @PostMapping
+    public ResponseEntity<ApiResponse<Recetas>> crear(@Valid @RequestBody RecetasDTO dto) {
+
+        Recetas receta = recetasService.crear(dto);
+        return ResponseEntity.status(201).body(
+                ApiResponse.<Recetas>builder()
+                        .success(true)
+                        .message("Receta creada")
+                        .data(receta)
+                        .build()
+        );
+    }
+
+    @Operation(
+        summary = "Listar Recetas",
+        description = "Retorna todos las recetas registradas. Requiere rol USER o ADMIN."
+    )
+    @ApiResponses(value = {
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Listado obtenido"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "No autenticado o token inválido"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Acceso denegado")
+    })
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<Recetas>>> listar() {
+
+        return ResponseEntity.ok(
+                ApiResponse.<List<Recetas>>builder()
+                        .success(true)
+                        .message("Listado obtenido")
+                        .data(recetasService.listar())
+                        .build()
+        );
+    }
+
+    @Operation(
+        summary = "Obtener Receta por ID",
+        description = "Busca y retorna los datos de una receta su identificador único (ID). Requiere rol USER o ADMIN."
+    )
+    @ApiResponses(value = {
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Receta obtenida"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "No autenticado o token inválido"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Acceso denegado"),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Receta no encontrada")
+    })
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<Recetas>> obtener(
+            @Parameter(description = "Identificador único de la receta (ID)", example = "1")
+            @PathVariable Long id) {
+
+        Recetas receta = recetasService.obtener(id);
+
+        return ResponseEntity.ok(
+                ApiResponse.<Recetas>builder()
+                        .success(true)
+                        .message("Receta obtenida")
+                        .data(receta)
+                        .build()
+        );
+    }
+
+    @Operation(
+            summary = "Actualizar Receta por ID",
+            description = "Modifica los datos de una Receta existente. Requiere rol ADMIN."
+    )
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Receta actualizada con éxito"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Datos de actualización inválidos"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "No autenticado o token inválido"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Acceso denegado"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Receta no encontrada")
+    })
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<Recetas>> actualizar(
+            @Parameter(description = "Identificador único de la receta (ID)", example = "1")
+            @PathVariable Long id,
+            @Valid @RequestBody RecetasDTO dto) {
+
+        Recetas receta = recetasService.actualizar(id, dto);
+
+        return ResponseEntity.ok(
+                ApiResponse.<Recetas>builder()
+                        .success(true)
+                        .message("Receta actualizada")
+                        .data(receta)
+                        .build()
+        );
+    }
+
+    @Operation(
+            summary = "Eliminar Receta por ID",
+            description = "Elimina o deja sin efecto una Receta del sistema. Requiere rol ADMIN."
+    )
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Receta eliminada con éxito"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "No autenticado o token inválido"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Acceso denegado"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Receta no encontrada")
+    })
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> eliminar(
+            @Parameter(description = "Identificador único de la receta (ID)", example = "1")
+            @PathVariable String id) {
+
+        recetasService.eliminar(id);
+
+        return ResponseEntity.status(200).body(
+                ApiResponse.<Void>builder()
+                        .success(true)
+                        .message("Receta eliminada")
+                        .build()
+        );
+    }
+}

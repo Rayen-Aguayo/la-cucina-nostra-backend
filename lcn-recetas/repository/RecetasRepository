@@ -1,0 +1,9 @@
+package com.example.ms_recetas.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.ms_recetas.model.recetas;
+
+public interface RecetaRepository extends JpaRepository<Receta, String>{
+
+}

@@ -1,0 +1,27 @@
+package com.example.lcn-recetas.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "recetas")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
+public class Receta {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombreReceta;
+    private String ingredientes;
+    private Integer calorias;
+    private String instrucciones;
+
+
+}
